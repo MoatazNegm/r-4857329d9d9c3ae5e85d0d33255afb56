@@ -63,6 +63,8 @@ export function Panel({ records, save }) {
   };
 
   // <r00>
+  // Close a stored record before another screen is shown, or the look-up effect brings its form tab back.
+  const closeOpen = () => { if (openId) resetForm(); };
   // </r00>
 
   const list = (rows) => rows.map((r) => h('div', null, r.ref, h('button', { record: r.id, onClick: () => loadRecord(r) }, 'Resume')));
@@ -74,24 +76,24 @@ export function Panel({ records, save }) {
     h('button', { onClick: () => { setActiveTab('frame'); resetForm(); setFrame(true); setTermsMessage(null); } }, 'Frame records'),
     h('button', {
       // <r01>
-      onClick: () => setActiveTab('list'),
+      onClick: () => { closeOpen(); setActiveTab('list'); },
       // </r01>
     }, 'Logged records'),
     activeTab === 'frame' && h('nav', null,
       h('button', { onClick: () => { setFrameTab('new_frame'); resetForm(); setFrame(true); } }, 'New frame record'),
       h('button', {
         // <r02>
-        onClick: () => setFrameTab('new_terms'),
+        onClick: () => { closeOpen(); setFrameTab('new_terms'); },
         // </r02>
       }, 'New terms'),
       h('button', {
         // <r03>
-        onClick: () => { setFrameTab('terms_list'); setTermsMessage(null); },
+        onClick: () => { closeOpen(); setFrameTab('terms_list'); setTermsMessage(null); },
         // </r03>
       }, 'Logged terms'),
       h('button', {
         // <r04>
-        onClick: () => setFrameTab('frame_list'),
+        onClick: () => { closeOpen(); setFrameTab('frame_list'); },
         // </r04>
       }, 'Logged frame records')),
     onForm && h('form', { openId },
